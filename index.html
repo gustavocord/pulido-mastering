@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulido — masterización</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pulido</h1>
+    <p>Masterizá tu tema en tu propia compu. El audio no se sube a ningún lado.</p>
+  </header>
+
+  <main>
+    <label id="drop" for="file">
+      <strong id="dropTitle">Arrastrá tu canción acá</strong>
+      <span id="dropHint">o hacé clic para elegirla (WAV, MP3, FLAC, M4A, OGG)</span>
+      <input type="file" id="file" accept="audio/*,video/mp4" hidden>
+    </label>
+
+    <div id="controls">
+      <label>Intensidad <input type="range" id="intensity" min="0" max="150" value="100"> <output id="intensityOut">100%</output></label>
+      <label>Tipo
+        <select id="kind">
+          <option value="auto" selected>Automático</option>
+          <option value="master">Masterizar (mezcla)</option>
+          <option value="remaster">Remasterizar (ya masterizado)</option>
+        </select>
+      </label>
+      <label>Volumen final
+        <select id="target">
+          <option value="-14" selected>Streaming (-14 LUFS)</option>
+          <option value="-11">Fuerte (-11 LUFS)</option>
+          <option value="-9">Muy fuerte (-9 LUFS)</option>
+        </select>
+      </label>
+      <span id="refBox">
+        <button type="button" id="refPick">Elegir canción de referencia</button>
+        <span id="refName">Ninguna</span>
+        <input type="file" id="refFile" accept="audio/*,video/mp4" hidden>
+      </span>
+    </div>
+
+    <div id="cleanup">
+      <span>Limpieza de ruido</span>
+      <label>Soplido <input type="range" id="hiss" min="0" max="100" step="5" value="0"> <output id="hissOut">No</output></label>
+      <label>Zumbido <input type="range" id="hum" min="0" max="100" step="5" value="0"> <output id="humOut">No</output></label>
+    </div>
+
+    <section id="presets" aria-label="Estilos de masterización"></section>
+  </main>
+
+  <footer id="player" hidden>
+    <div id="status" role="status"></div>
+    <canvas id="wave" height="64"></canvas>
+    <div id="bar">
+      <button id="play" type="button">▶ Reproducir</button>
+      <span id="time">0:00 / 0:00</span>
+      <div id="ab">
+        <button type="button" data-mode="original">Original</button>
+        <button type="button" data-mode="master">Masterizado</button>
+      </div>
+      <label><input type="checkbox" id="match" checked> Comparar al mismo volumen</label>
+      <span id="stats"></span>
+      <select id="bits" aria-label="Formato de descarga">
+        <option value="24">WAV 24 bits</option>
+        <option value="16">WAV 16 bits</option>
+      </select>
+      <button id="download" type="button" disabled>Descargar</button>
+    </div>
+  </footer>
+
+  <script src="presets.js"></script>
+  <script src="dsp.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
